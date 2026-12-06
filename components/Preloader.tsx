@@ -31,8 +31,8 @@ export const Preloader: React.FC<PreloaderProps> = ({
           }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-bg-dark px-6 py-10 md:px-16 md:py-14 text-bg-primary select-none"
         >
-          {/* Top Tokapu Accent Line */}
-          <div className="tokapu-divider absolute top-0 left-0 right-0" />
+          {/* Top Zigzag Chevron Pattern */}
+          <div className="pattern-zigzag absolute top-0 left-0 right-0" />
 
           {/* Top Brand Marker */}
           <div className="w-full flex justify-between items-center text-[11px] tracking-[0.12em] uppercase text-bg-primary/60 font-mono">
@@ -58,7 +58,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-5xl sm:text-7xl md:text-8xl font-medium tracking-tight text-bg-primary mb-6"
+              className="font-display text-5xl sm:text-7xl md:text-8xl font-bold uppercase tracking-wider text-bg-primary mb-6"
             >
               {brand.spacedName}
             </motion.h1>

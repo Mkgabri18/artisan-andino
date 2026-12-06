@@ -23,8 +23,8 @@ export const Footer: React.FC = () => {
       id={footer.sectionId}
       className="relative w-full bg-bg-dark text-bg-primary pt-24 pb-16 px-6 md:px-16 overflow-hidden"
     >
-      {/* Geometric Andean Tokapu Divider */}
-      <div className="tokapu-divider absolute top-0 left-0 right-0" />
+      {/* Geometric Andean Zigzag Pattern */}
+      <div className="pattern-zigzag absolute top-0 left-0 right-0" />
 
       <div className="max-w-7xl mx-auto">
         {/* Top Manifesto & Seasonal Dispatch Card */}
@@ -154,7 +154,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono text-bg-primary/50 uppercase tracking-[0.12em]">
           <div>
-            © {new Date().getFullYear()} {brand.copyrightHolder}. HANDWOVEN IN PERU.
+            © {new Date().getFullYear()} {brand.copyrightHolder}. TEJIDO A MANO EN PERÚ.
           </div>
           <div className="flex items-center gap-6">
             {footer.secondaryLinks.map((label) => (

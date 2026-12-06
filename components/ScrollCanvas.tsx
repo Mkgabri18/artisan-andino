@@ -407,8 +407,8 @@ export const ScrollCanvas: React.FC = () => {
                       }}
                       className="parchment-panel p-6 sm:p-8 relative overflow-hidden"
                     >
-                      {/* Top Cochineal Crimson Accent */}
-                      <div className="absolute top-0 left-0 right-0 h-[3px] bg-primary" />
+                      {/* Top Woven Aguayo Pattern Accent */}
+                      <div className="pattern-aguayo-stripe absolute top-0 left-0 right-0" />
 
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-primary-subtle text-primary text-[10px] font-mono font-medium tracking-[0.08em] uppercase">
@@ -424,11 +424,11 @@ export const ScrollCanvas: React.FC = () => {
                         {sec.tagline}
                       </p>
 
-                      <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink-primary leading-tight mb-2">
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink-primary leading-tight mb-2">
                         {sec.headline}
                       </h2>
 
-                      <p className="text-xs font-mono text-secondary font-medium mb-3 tracking-[0.04em]">
+                      <p className="text-xs font-mono text-kantuta font-semibold mb-3 tracking-[0.04em]">
                         {sec.subtext}
                       </p>
 
@@ -454,14 +454,14 @@ export const ScrollCanvas: React.FC = () => {
             <div className="absolute top-24 right-4 sm:right-12 w-48 z-30 pointer-events-none">
               <div className="parchment-panel p-3 text-[10px] font-mono space-y-1.5 text-ink-primary">
                 <div className="text-primary font-semibold uppercase tracking-widest">
-                  Scroll Inspector
+                  Inspector de desplazamiento
                 </div>
                 <div className="flex justify-between">
-                  <span>Progress</span>
+                  <span>Progreso</span>
                   <span>{Math.round(currentProgress * 100)}%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Frame</span>
+                  <span>Fotograma</span>
                   <span>
                     {String(currentFrameDisplay).padStart(3, "0")} / {totalFrames}
                   </span>

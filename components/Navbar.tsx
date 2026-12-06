@@ -145,13 +145,13 @@ export const Navbar: React.FC = () => {
           {siteConfig.features.enableAmbientAudio && (
             <button
               onClick={toggleAmbientSound}
-              aria-label="Toggle ambient atmosphere audio"
+              aria-label="Activar o silenciar sonido ambiental"
               className={`p-2 rounded-sm border transition-all flex items-center justify-center ${
                 overLightSurface
                   ? "border-loom-border bg-bg-secondary/70 hover:border-primary text-ink-secondary"
                   : "border-bg-primary/20 bg-bg-dark/40 hover:border-primary text-bg-primary/80"
               }`}
-              title={soundActive ? "Mute highland soundscape" : "Play highland soundscape"}
+              title={soundActive ? "Silenciar paisaje sonoro andino" : "Reproducir paisaje sonoro andino"}
             >
               {soundActive ? (
                 <Volume2 className="w-4 h-4 text-primary animate-pulse" />
@@ -171,7 +171,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 focus:outline-none"
-            aria-label="Toggle navigation menu"
+            aria-label="Abrir o cerrar menú de navegación"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

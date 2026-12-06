@@ -20,8 +20,8 @@ export const ShowcaseSection: React.FC = () => {
       id={garments.sectionId}
       className="relative w-full py-24 md:py-32 px-6 md:px-16 bg-bg-primary text-ink-primary overflow-hidden"
     >
-      {/* Top Tokapu Stepped-Diamond Divider */}
-      <div className="tokapu-divider absolute top-0 left-0 right-0" />
+      {/* Top Stepped-Diamond Tokapu Pattern */}
+      <div className="pattern-tokapu-diamond absolute top-0 left-0 right-0" />
       <div className="wool-grain-overlay absolute inset-0" />
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -88,7 +88,7 @@ export const ShowcaseSection: React.FC = () => {
                   </div>
 
                   {/* Micron & Fiber */}
-                  <p className="text-[11px] font-mono text-secondary uppercase tracking-[0.06em] mb-4">
+                  <p className="text-[11px] font-mono text-kantuta font-medium uppercase tracking-[0.06em] mb-4">
                     {card.micron} • {card.fiber}
                   </p>
 
@@ -102,14 +102,14 @@ export const ShowcaseSection: React.FC = () => {
                 <div className="pt-5 border-t border-loom-border flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-ink-secondary mr-1">
-                      DYES:
+                      TINTES:
                     </span>
                     {card.swatchHexes.map((hex) => (
                       <span
                         key={hex}
                         className="w-4 h-4 rounded-full border border-ink-primary/20"
                         style={{ backgroundColor: hex }}
-                        title={`Natural pigment ${hex}`}
+                        title={`Pigmento natural ${hex}`}
                       />
                     ))}
                   </div>
@@ -126,7 +126,7 @@ export const ShowcaseSection: React.FC = () => {
                     {isReserved ? (
                       <>
                         <Check className="w-3.5 h-3.5" />
-                        <span>Added to Inquiry</span>
+                        <span>Añadido a la consulta</span>
                       </>
                     ) : (
                       <>

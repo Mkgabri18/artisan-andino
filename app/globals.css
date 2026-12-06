@@ -4,35 +4,36 @@
 
 :root {
   /* ==========================================================================
-     ANDEAN HANDICRAFT & KNITWEAR DESIGN SYSTEM TOKENS
+     ANDEAN HERITAGE — VISUAL IDENTITY & DESIGN SYSTEM (SCREENSHOT PALETTE)
      ========================================================================== */
 
-  /* 1. Surface & Neutral Tokens (Unbleached Fleece & Highland Stone) */
-  --color-bg-primary: #F7F3EB;       /* Raw Alpaca Cream */
-  --color-bg-secondary: #EDE5D8;     /* Woven Linen Sand */
-  --color-bg-dark: #1F1916;          /* Andean Obsidian / Charcoal */
-  --color-text-primary: #231C18;     /* Dark Roasted Earth */
-  --color-text-secondary: #5C4F46;   /* Weathered Cedar */
-  --color-border-subtle: #D8CEC0;    /* Loom Thread */
+  /* 1. Surface & Neutral Tokens */
+  --color-bg-primary: #F5F2EC;       /* Warm Paper Backdrop (lighter Yuraq tint) */
+  --color-bg-secondary: #EBE7DF;     /* Yuraq Wool (Elevated Cards & Surfaces) */
+  --color-bg-dark: #2B2B2A;          /* Allpa Charcoal (Dark Ink & Obsidian Canvas/Footer) */
+  --color-text-primary: #2B2B2A;     /* Allpa Charcoal */
+  --color-text-secondary: #5A5854;   /* Weathered Stone */
+  --color-border-subtle: #D5CFC4;    /* Woven Loom Thread */
 
-  /* 2. Brand Core Palette (Natural Dyes & Highland Minerals) */
-  --color-primary: #A62639;          /* Cochineal Crimson */
-  --color-primary-hover: #851C2C;    /* Deep Cochineal */
-  --color-primary-subtle: #F4E3E6;   /* Diluted Cochineal Wash */
+  /* 2. Andean Heritage Core Palette */
+  --color-primary: #B71C1C;          /* Pirqa Red */
+  --color-primary-hover: #921515;    /* Deep Pirqa Red */
+  --color-primary-subtle: #F7E4E4;   /* Diluted Pirqa Wash */
 
-  --color-secondary: #C86D2D;        /* Highland Terracotta / Vicuña Ochre */
-  --color-secondary-hover: #A85820;  /* Fired Earthenware */
+  --color-secondary: #E5A912;        /* Inti Gold */
+  --color-secondary-hover: #C9910A;  /* Burnished Inti Gold */
 
-  --color-tertiary: #1E4E68;         /* Andean Indigo */
-  --color-tertiary-accent: #2E8B75;  /* Highland Mineral Turquoise */
+  --color-kantuta: #D11956;          /* Kantuta Pink */
+  --color-tertiary: #162A7B;         /* Pacific Blue */
+  --color-tertiary-accent: #162A7B;  /* Pacific Blue */
 
-  /* 3. Typography Tokens */
-  --font-display: 'Cormorant Garamond', Georgia, Cambria, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* 3. Typography Tokens (Kantu Slab + Allpa Sans + Technical Mono) */
+  --font-display: 'Zilla Slab', Georgia, Cambria, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Fluid Type Scale */
-  --text-hero: clamp(2.75rem, 6vw, 5.5rem);
+  --text-hero: clamp(2.75rem, 6vw, 5.25rem);
   --text-h2: clamp(2rem, 4vw, 3.25rem);
   --text-h3: clamp(1.35rem, 2.2vw, 1.85rem);
   --text-body: clamp(1rem, 1.1vw, 1.125rem);
@@ -41,6 +42,7 @@
   /* 4. Shape, Texture & Motion Tokens */
   --radius-sm: 4px;
   --radius-md: 8px;
+  --radius-niche: 20px 20px 4px 4px; /* Inca pirqa niche arch silhouette */
   --radius-pill: 9999px;
   --ease-loom: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -65,18 +67,18 @@ body {
   line-height: 1.65;
   margin: 0;
   padding: 0;
-  overflow-x: clip; /* clip prevents horizontal scrollbar without breaking position: sticky */
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: rgba(166, 38, 57, 0.22);
+  background-color: rgba(229, 169, 18, 0.3);
   color: var(--color-text-primary);
 }
 
-/* Discreet Andean Loom Scrollbar */
+/* Discreet Andean Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -86,7 +88,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(166, 38, 57, 0.35);
+  background: rgba(183, 28, 28, 0.4);
   border-radius: var(--radius-pill);
 }
 
@@ -94,32 +96,48 @@ body {
   background: var(--color-primary);
 }
 
-/* Faint SVG noise overlay simulating raw alpaca wool & handmade paper texture */
+/* Faint SVG noise overlay simulating raw Yuraq wool & paper texture */
 .wool-grain-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.03;
+  opacity: 0.035;
   pointer-events: none;
 }
 
-/* Traditional Andean aguayo / tokapu stepped-diamond divider */
-.tokapu-divider {
-  height: 4px;
+/* Graphic Pattern 1: Zigzag Chevron Band (Inti Gold, Kantuta Pink, Pacific Blue, Pirqa Red) */
+.pattern-zigzag {
+  height: 12px;
   width: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='4' viewBox='0 0 48 4'%3E%3Crect width='48' height='4' fill='%23D8CEC0' fill-opacity='0.35'/%3E%3Crect x='0' y='0' width='8' height='4' fill='%23A62639'/%3E%3Crect x='8' y='1' width='4' height='2' fill='%23C86D2D'/%3E%3Crect x='16' y='0' width='8' height='4' fill='%231E4E68'/%3E%3Crect x='24' y='1' width='4' height='2' fill='%232E8B75'/%3E%3Crect x='32' y='0' width='8' height='4' fill='%23C86D2D'/%3E%3Crect x='40' y='1' width='4' height='2' fill='%23A62639'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' viewBox='0 0 32 12'%3E%3Cpath d='M0 3 L8 0 L16 3 L24 0 L32 3' fill='none' stroke='%23E5A912' stroke-width='2.2'/%3E%3Cpath d='M0 6 L8 3 L16 6 L24 3 L32 6' fill='none' stroke='%23D11956' stroke-width='2.2'/%3E%3Cpath d='M0 9 L8 6 L16 9 L24 6 L32 9' fill='none' stroke='%23162A7B' stroke-width='2.2'/%3E%3Cpath d='M0 12 L8 9 L16 12 L24 9 L32 12' fill='none' stroke='%23B71C1C' stroke-width='2.2'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
 }
 
-/* Warm-Parchment Glassmorphic Narrative Card (over dark scrollytelling canvas) */
+/* Graphic Pattern 2: Stepped-Diamond Tokapu Band (Allpa Charcoal, Pirqa Red, Inti Gold, Kantuta Pink) */
+.pattern-tokapu-diamond {
+  height: 14px;
+  width: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpolygon points='14,1 26,7 14,13 2,7' fill='none' stroke='%232B2B2A' stroke-width='2'/%3E%3Cpolygon points='14,4 19,7 14,10 9,7' fill='%23B71C1C'/%3E%3Ccircle cx='14' cy='7' r='1.3' fill='%23E5A912'/%3E%3Ccircle cx='0' cy='7' r='1.5' fill='%23D11956'/%3E%3Ccircle cx='28' cy='7' r='1.5' fill='%23D11956'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+/* Graphic Pattern 3: Woven Stripe & Diamond Band */
+.pattern-aguayo-stripe {
+  height: 8px;
+  width: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8' viewBox='0 0 36 8'%3E%3Crect width='36' height='2' y='0' fill='%23B71C1C'/%3E%3Crect width='36' height='2' y='6' fill='%23162A7B'/%3E%3Crect width='6' height='2' x='0' y='3' fill='%23E5A912'/%3E%3Crect width='6' height='2' x='12' y='3' fill='%23D11956'/%3E%3Crect width='6' height='2' x='24' y='3' fill='%23E5A912'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+/* Warm Yuraq Wool Glassmorphic Narrative Card (over dark scrollytelling canvas) */
 .parchment-panel {
-  background: rgba(247, 243, 235, 0.9);
+  background: rgba(245, 242, 236, 0.93);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
-  box-shadow: 0 24px 48px -12px rgba(31, 25, 22, 0.45);
+  box-shadow: 0 24px 48px -12px rgba(43, 43, 42, 0.45);
 }
 
-/* Tactile Woven Linen Card (on light cream surface) */
+/* Tactile Yuraq Wool Card (on light paper surface) */
 .woven-card {
   background-color: var(--color-bg-secondary);
   border: 1px solid var(--color-border-subtle);
@@ -128,31 +146,36 @@ body {
 }
 
 .woven-card:hover {
-  border-color: rgba(166, 38, 57, 0.45);
-  box-shadow: 0 14px 32px -12px rgba(35, 28, 24, 0.12);
+  border-color: rgba(183, 28, 28, 0.5);
+  box-shadow: 0 14px 32px -12px rgba(43, 43, 42, 0.14);
+}
+
+/* Inca Niche Arch Swatch Shape (from reference board) */
+.niche-arch {
+  border-radius: var(--radius-niche);
 }
 
 /* Typography helper classes using fluid scale tokens */
 .text-fluid-hero {
   font-family: var(--font-display);
   font-size: var(--text-hero);
-  line-height: 1.05;
-  font-weight: 500;
+  line-height: 1.02;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .text-fluid-h2 {
   font-family: var(--font-display);
   font-size: var(--text-h2);
-  line-height: 1.15;
-  font-weight: 500;
+  line-height: 1.12;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .text-fluid-h3 {
   font-family: var(--font-display);
   font-size: var(--text-h3);
-  line-height: 1.25;
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -161,6 +184,6 @@ body {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }

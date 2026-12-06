@@ -12,8 +12,8 @@ export const HighlightsGrid: React.FC = () => {
       id={fiberAndLoom.sectionId}
       className="relative w-full py-24 md:py-32 px-6 md:px-16 bg-bg-primary text-ink-primary overflow-hidden"
     >
-      {/* Top Tokapu Stepped-Diamond Divider */}
-      <div className="tokapu-divider absolute top-0 left-0 right-0" />
+      {/* Top Zigzag Chevron Pattern */}
+      <div className="pattern-zigzag absolute top-0 left-0 right-0" />
       {/* Subtle Raw Wool Paper Texture */}
       <div className="wool-grain-overlay absolute inset-0" />
 
@@ -98,7 +98,7 @@ export const HighlightsGrid: React.FC = () => {
 
                   <div className="text-xs text-ink-secondary">
                     <span className="font-mono uppercase tracking-[0.08em] text-primary font-semibold mr-2">
-                      IDEAL FOR:
+                      IDEAL PARA:
                     </span>
                     <span>{fiber.idealFor}</span>
                   </div>
@@ -113,7 +113,7 @@ export const HighlightsGrid: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-caption-craft text-secondary font-semibold block mb-2">
-                NATURAL DYE HERITAGE
+                HERENCIA DE TINTES NATURALES
               </span>
               <h3 className="text-fluid-h3 text-ink-primary">
                 {fiberAndLoom.dyesTitle}
@@ -124,37 +124,37 @@ export const HighlightsGrid: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {fiberAndLoom.swatches.map((swatch, idx) => (
               <motion.div
                 key={swatch.hex}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="woven-card p-5 flex flex-col justify-between"
+                transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="woven-card p-4 flex flex-col justify-between"
               >
                 <div>
                   <div
-                    className="w-full h-24 rounded-sm mb-4 border border-ink-primary/10 relative overflow-hidden"
+                    className="w-full h-28 niche-arch mb-3.5 border border-ink-primary/15 relative overflow-hidden"
                     style={{ backgroundColor: swatch.hex }}
                   >
                     <div className="wool-grain-overlay absolute inset-0 opacity-20" />
-                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-bg-primary/90 text-ink-primary font-mono text-[10px] font-medium">
-                      {swatch.hex}
-                    </span>
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-ink-secondary block mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-ink-secondary block mb-0.5">
                     {swatch.quechuaName}
                   </span>
-                  <h4 className="font-display text-xl font-semibold text-ink-primary mb-2">
+                  <h4 className="font-display text-lg font-bold text-ink-primary leading-snug mb-1">
                     {swatch.name}
                   </h4>
-                  <p className="text-xs text-ink-secondary leading-relaxed mb-3">
+                  <span className="inline-block font-mono text-[11px] font-semibold text-ink-primary/80 mb-2">
+                    {swatch.hex}
+                  </span>
+                  <p className="text-[11px] text-ink-secondary leading-relaxed mb-2">
                     {swatch.source}
                   </p>
                 </div>
-                <p className="text-[11px] font-mono text-ink-secondary/85 pt-3 border-t border-loom-border">
+                <p className="text-[10px] font-mono text-ink-secondary/85 pt-2.5 border-t border-loom-border">
                   {swatch.notes}
                 </p>
               </motion.div>

@@ -31,6 +31,9 @@ const config: Config = {
           DEFAULT: "var(--color-secondary)",
           hover: "var(--color-secondary-hover)",
         },
+        kantuta: {
+          DEFAULT: "var(--color-kantuta)",
+        },
         tertiary: {
           DEFAULT: "var(--color-tertiary)",
           accent: "var(--color-tertiary-accent)",
@@ -45,6 +48,7 @@ const config: Config = {
       borderRadius: {
         sm: "var(--radius-sm)",
         md: "var(--radius-md)",
+        niche: "var(--radius-niche)",
         pill: "var(--radius-pill)",
       },
       transitionTimingFunction: {
@@ -52,7 +56,7 @@ const config: Config = {
       },
       letterSpacing: {
         tightest: "-0.02em",
-        craft: "0.08em",
+        craft: "0.1em",
         widest: "0.2em",
       },
     },

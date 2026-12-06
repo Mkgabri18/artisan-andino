@@ -37,7 +37,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href={siteConfig.theme.googleFontsUrl} rel="stylesheet" />
       </head>
-      <body className="bg-bg-primary text-ink-primary antialiased selection:bg-primary/20 selection:text-ink-primary font-sans relative">
+      <body className="bg-bg-primary text-ink-primary antialiased selection:bg-secondary/30 selection:text-ink-primary font-sans relative">
         {children}
       </body>
     </html>
