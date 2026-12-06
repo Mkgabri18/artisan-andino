@@ -2,19 +2,28 @@
 
 import React, { useState, useEffect } from "react";
 import { siteConfig } from "@/config/site";
-import { Volume2, VolumeX, Menu, X, Sparkles } from "./Icons";
+import { Volume2, VolumeX, Menu, X } from "./Icons";
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [overLightSurface, setOverLightSurface] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [soundActive, setSoundActive] = useState(false);
   const [audioCtx, setAudioCtx] = useState<AudioContext | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 40);
+      const fiberSection = document.getElementById(siteConfig.fiberAndLoom.sectionId);
+      if (fiberSection) {
+        const rect = fiberSection.getBoundingClientRect();
+        setOverLightSurface(rect.top <= 72);
+      } else {
+        setOverLightSurface(window.scrollY > window.innerHeight * 2.5);
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -37,7 +46,7 @@ export const Navbar: React.FC = () => {
           const filter = ctx.createBiquadFilter();
 
           filter.type = "lowpass";
-          filter.frequency.setValueAtTime(320, ctx.currentTime);
+          filter.frequency.setValueAtTime(280, ctx.currentTime);
 
           osc1.type = "sine";
           osc1.frequency.setValueAtTime(108, ctx.currentTime);
@@ -45,7 +54,7 @@ export const Navbar: React.FC = () => {
           osc2.frequency.setValueAtTime(162, ctx.currentTime);
 
           gainNode.gain.setValueAtTime(0.001, ctx.currentTime);
-          gainNode.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 3);
+          gainNode.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 3);
 
           osc1.connect(filter);
           osc2.connect(filter);
@@ -70,47 +79,61 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const homeHref = siteConfig.features.showStandaloneHero
-    ? "#hero"
-    : siteConfig.navigation.homeHref;
+  const homeHref = siteConfig.navigation.homeHref;
+
+  const headerSurfaceClass = overLightSurface
+    ? "bg-bg-primary/92 backdrop-blur-md border-b border-loom-border text-ink-primary shadow-sm"
+    : scrolled
+      ? "bg-bg-dark/80 backdrop-blur-md border-b border-bg-primary/10 text-bg-primary"
+      : "bg-gradient-to-b from-bg-dark/70 to-transparent text-bg-primary";
+
+  const navLinkColor = overLightSurface
+    ? "text-ink-secondary hover:text-ink-primary"
+    : "text-bg-primary/80 hover:text-bg-primary";
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-        scrolled
-          ? "bg-background/85 backdrop-blur-md border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.4)]"
-          : "bg-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-loom ${headerSurfaceClass}`}
     >
       <div
-        className={`max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between transition-all duration-500 ${
+        className={`max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between transition-all duration-500 ease-loom ${
           scrolled ? "h-16" : "h-20"
         }`}
       >
         {/* Brand */}
         <a href={homeHref} className="flex items-center gap-3 group">
-          <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center group-hover:border-accent transition-colors">
-            <span className="font-serif text-sm font-light text-white/90">
+          <div
+            className={`w-9 h-9 rounded-sm border flex items-center justify-center transition-colors ${
+              overLightSurface
+                ? "border-loom-border bg-bg-secondary group-hover:border-primary"
+                : "border-bg-primary/25 bg-bg-dark/50 group-hover:border-primary"
+            }`}
+          >
+            <span className="font-display text-lg font-semibold">
               {siteConfig.brand.monogram}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="font-serif text-lg tracking-[0.2em] uppercase font-light text-white/95">
+            <span className="font-display text-lg tracking-[0.14em] uppercase font-semibold leading-none">
               {siteConfig.brand.name}
             </span>
-            <span className="text-[9px] font-mono tracking-widest text-accent uppercase">
+            <span
+              className={`text-[10px] font-mono tracking-[0.08em] uppercase mt-1 ${
+                overLightSurface ? "text-ink-secondary" : "text-bg-primary/65"
+              }`}
+            >
               {siteConfig.brand.subtitle}
             </span>
           </div>
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-[0.2em] text-white/70">
+        <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-[0.12em]">
           {siteConfig.navigation.links.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="hover:text-white transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-accent hover:after:w-full after:transition-all"
+              className={`${navLinkColor} transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-primary hover:after:w-full after:transition-all after:duration-300`}
             >
               {item.label}
             </a>
@@ -118,33 +141,36 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Right Action Cluster */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           {siteConfig.features.enableAmbientAudio && (
             <button
               onClick={toggleAmbientSound}
               aria-label="Toggle ambient atmosphere audio"
-              className="relative p-2.5 rounded-full border border-white/10 hover:border-accent/50 bg-white/5 hover:bg-accent/10 text-white/80 transition-all flex items-center justify-center text-xs"
-              title={soundActive ? "Mute ambient audio" : "Play subtle ambient soundscape"}
+              className={`p-2 rounded-sm border transition-all flex items-center justify-center ${
+                overLightSurface
+                  ? "border-loom-border bg-bg-secondary/70 hover:border-primary text-ink-secondary"
+                  : "border-bg-primary/20 bg-bg-dark/40 hover:border-primary text-bg-primary/80"
+              }`}
+              title={soundActive ? "Mute highland soundscape" : "Play highland soundscape"}
             >
               {soundActive ? (
-                <Volume2 className="w-4 h-4 text-accent animate-pulse" />
+                <Volume2 className="w-4 h-4 text-primary animate-pulse" />
               ) : (
-                <VolumeX className="w-4 h-4 text-white/50" />
+                <VolumeX className="w-4 h-4" />
               )}
             </button>
           )}
 
           <a
             href={siteConfig.navigation.cta.href}
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-accent/40 bg-accent/10 hover:bg-accent hover:text-background text-xs font-mono uppercase tracking-[0.2em] text-accent font-medium transition-all duration-300 shadow-[0_0_15px_rgb(var(--color-accent)/0.15)] hover:shadow-[0_0_25px_rgb(var(--color-accent)/0.5)]"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-primary hover:bg-primary-hover text-bg-primary text-xs font-mono uppercase tracking-[0.12em] font-medium transition-colors duration-300"
           >
-            <Sparkles className="w-3.5 h-3.5" />
             <span>{siteConfig.navigation.cta.label}</span>
           </a>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-white/80 hover:text-white focus:outline-none"
+            className="md:hidden p-2 focus:outline-none"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -154,14 +180,14 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-xl border-b border-white/10 px-6 py-8 flex flex-col gap-6 text-sm font-mono uppercase tracking-widest text-white/80">
+        <div className="md:hidden bg-bg-primary border-b border-loom-border px-6 py-8 flex flex-col gap-5 text-sm font-mono uppercase tracking-[0.1em] text-ink-primary">
           {siteConfig.navigation.links.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className={`hover:text-accent transition-colors ${
-                item.accent ? "text-accent" : ""
+              className={`hover:text-primary transition-colors ${
+                item.accent ? "text-primary font-semibold" : ""
               }`}
             >
               {item.mobileLabel}

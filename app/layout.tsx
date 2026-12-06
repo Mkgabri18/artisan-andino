@@ -31,13 +31,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={siteConfig.seo.lang} className="dark">
+    <html lang={siteConfig.seo.lang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href={siteConfig.theme.googleFontsUrl} rel="stylesheet" />
       </head>
-      <body className="bg-background text-foreground/90 antialiased selection:bg-accent/30 selection:text-white font-sans">
+      <body className="bg-bg-primary text-ink-primary antialiased selection:bg-primary/20 selection:text-ink-primary font-sans relative">
         {children}
       </body>
     </html>

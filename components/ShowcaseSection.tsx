@@ -1,80 +1,144 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/config/site";
+import { Check, ArrowUpRight } from "./Icons";
 
 export const ShowcaseSection: React.FC = () => {
-  const { showcase } = siteConfig;
+  const { garments } = siteConfig;
+  const [reservedTitles, setReservedTitles] = useState<string[]>([]);
+
+  const toggleReserve = (title: string) => {
+    setReservedTitles((prev) =>
+      prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]
+    );
+  };
 
   return (
     <section
-      id={showcase.sectionId}
-      className="relative w-full py-32 px-6 md:px-16 bg-background text-white border-t border-white/5"
+      id={garments.sectionId}
+      className="relative w-full py-24 md:py-32 px-6 md:px-16 bg-bg-primary text-ink-primary overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left Column: Narrative & Stats */}
-          <div>
-            <span className="text-xs font-mono tracking-[0.3em] uppercase text-accent mb-3 block">
-              {showcase.eyebrow}
+      {/* Top Tokapu Stepped-Diamond Divider */}
+      <div className="tokapu-divider absolute top-0 left-0 right-0" />
+      <div className="wool-grain-overlay absolute inset-0" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Editorial Lookbook Header & Craft Stats */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
+          <div className="lg:col-span-7">
+            <span className="text-caption-craft text-primary font-semibold mb-3 block">
+              {garments.eyebrow}
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl font-light text-white/95 tracking-tight leading-tight mb-8">
-              {showcase.title}
+            <h2 className="text-fluid-h2 text-ink-primary mb-5">
+              {garments.title}
             </h2>
-            {showcase.paragraphs.map((paragraph, idx) => (
-              <p
-                key={idx}
-                className={`text-sm sm:text-base text-white/70 font-light leading-relaxed ${
-                  idx === showcase.paragraphs.length - 1 ? "mb-8" : "mb-6"
-                }`}
-              >
-                {paragraph}
-              </p>
-            ))}
-
-            {/* Quick Stats Grid */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
-              {showcase.stats.map((stat) => (
-                <div key={stat.label}>
-                  <span className="font-serif text-3xl font-light text-accent block mb-1">
-                    {stat.value}
-                  </span>
-                  <span className="text-[10px] font-mono tracking-widest uppercase text-white/50">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <p className="text-base text-ink-secondary leading-relaxed max-w-2xl">
+              {garments.description}
+            </p>
           </div>
 
-          {/* Right Column: Featured Cards */}
-          <div className="flex flex-col gap-6">
-            {showcase.cards.map((card) => (
-              <motion.div
+          <div className="lg:col-span-5 grid grid-cols-3 gap-4 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-loom-border lg:pl-8">
+            {garments.stats.map((stat) => (
+              <div key={stat.label}>
+                <span className="font-display text-2xl sm:text-3xl font-semibold text-primary block mb-1">
+                  {stat.value}
+                </span>
+                <span className="text-[10px] font-mono tracking-[0.08em] uppercase text-ink-secondary leading-tight block">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Curated Garments Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {garments.cards.map((card, idx) => {
+            const isReserved = reservedTitles.includes(card.title);
+            return (
+              <motion.article
                 key={card.title}
-                whileHover={{ y: -4 }}
-                className="glass-panel p-8 rounded-2xl border border-white/10 hover:border-accent/50 transition-all relative overflow-hidden"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="woven-card p-8 md:p-10 flex flex-col justify-between"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-accent">
-                    {card.badge}
-                  </span>
-                  <span className="text-xs font-mono text-white/40">{card.meta}</span>
+                <div>
+                  {/* Origin & Loom Hours Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <span className="px-3 py-1 rounded-pill bg-tertiary/10 text-tertiary border border-tertiary/20 text-[10px] font-mono font-semibold uppercase tracking-[0.08em]">
+                      {card.origin}
+                    </span>
+                    <span className="text-[11px] font-mono text-ink-secondary font-medium">
+                      {card.loomHours}
+                    </span>
+                  </div>
+
+                  {/* Title & Price */}
+                  <div className="flex items-baseline justify-between gap-4 mb-2">
+                    <h3 className="text-fluid-h3 text-ink-primary">
+                      {card.title}
+                    </h3>
+                    <span className="font-mono text-sm font-semibold text-ink-primary shrink-0">
+                      {card.price}
+                    </span>
+                  </div>
+
+                  {/* Micron & Fiber */}
+                  <p className="text-[11px] font-mono text-secondary uppercase tracking-[0.06em] mb-4">
+                    {card.micron} • {card.fiber}
+                  </p>
+
+                  {/* Editorial Description */}
+                  <p className="text-sm sm:text-base text-ink-secondary leading-relaxed mb-8">
+                    {card.description}
+                  </p>
                 </div>
-                <h3 className="font-serif text-2xl font-light text-white/95 mb-2">
-                  {card.title}
-                </h3>
-                <p className="text-xs text-white/60 font-light leading-relaxed mb-4">
-                  {card.description}
-                </p>
-                <div className="flex items-center justify-between text-[11px] font-mono text-white/40 pt-4 border-t border-white/5">
-                  <span>{card.footerLeft}</span>
-                  <span className="text-accent">{card.footerRight}</span>
+
+                {/* Card Footer: Dye Swatches + Primary CTA */}
+                <div className="pt-5 border-t border-loom-border flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-ink-secondary mr-1">
+                      DYES:
+                    </span>
+                    {card.swatchHexes.map((hex) => (
+                      <span
+                        key={hex}
+                        className="w-4 h-4 rounded-full border border-ink-primary/20"
+                        style={{ backgroundColor: hex }}
+                        title={`Natural pigment ${hex}`}
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleReserve(card.title)}
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-sm text-xs font-mono uppercase tracking-[0.1em] font-medium transition-colors duration-300 ${
+                      isReserved
+                        ? "bg-tertiary-accent text-bg-primary"
+                        : "bg-primary hover:bg-primary-hover text-bg-primary"
+                    }`}
+                  >
+                    {isReserved ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Added to Inquiry</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{card.ctaLabel}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </>
+                    )}
+                  </button>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

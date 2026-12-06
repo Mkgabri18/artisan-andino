@@ -10,32 +10,50 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "rgb(var(--color-bg) / <alpha-value>)",
-        foreground: "rgb(var(--color-fg) / <alpha-value>)",
-        accent: {
-          DEFAULT: "rgb(var(--color-accent) / <alpha-value>)",
-          light: "rgb(var(--color-accent-light) / <alpha-value>)",
-          dark: "rgb(var(--color-accent-dark) / <alpha-value>)",
-          glow: "rgb(var(--color-accent) / 0.25)",
+        bg: {
+          primary: "var(--color-bg-primary)",
+          secondary: "var(--color-bg-secondary)",
+          dark: "var(--color-bg-dark)",
         },
-        surface: {
-          DEFAULT: "rgb(var(--color-surface) / <alpha-value>)",
-          elevated: "rgb(var(--color-surface-elevated) / <alpha-value>)",
-          glass: "rgb(var(--color-bg) / 0.75)",
-          border: "rgba(255, 255, 255, 0.08)",
+        ink: {
+          primary: "var(--color-text-primary)",
+          secondary: "var(--color-text-secondary)",
+        },
+        loom: {
+          border: "var(--color-border-subtle)",
+        },
+        primary: {
+          DEFAULT: "var(--color-primary)",
+          hover: "var(--color-primary-hover)",
+          subtle: "var(--color-primary-subtle)",
+        },
+        secondary: {
+          DEFAULT: "var(--color-secondary)",
+          hover: "var(--color-secondary-hover)",
+        },
+        tertiary: {
+          DEFAULT: "var(--color-tertiary)",
+          accent: "var(--color-tertiary-accent)",
         },
       },
       fontFamily: {
-        serif: ["'Playfair Display'", "Georgia", "Cambria", "'Times New Roman'", "serif"],
-        sans: ["'Inter'", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        display: ["var(--font-display)"],
+        serif: ["var(--font-display)"],
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-mono)"],
+      },
+      borderRadius: {
+        sm: "var(--radius-sm)",
+        md: "var(--radius-md)",
+        pill: "var(--radius-pill)",
+      },
+      transitionTimingFunction: {
+        loom: "var(--ease-loom)",
       },
       letterSpacing: {
-        widest: "0.25em",
-        ultra: "0.35em",
-      },
-      backgroundImage: {
-        "radial-glow": "radial-gradient(circle at center, rgb(var(--color-accent) / 0.12) 0%, transparent 70%)",
-        "radial-top": "radial-gradient(ellipse at 50% 0%, rgb(var(--color-accent) / 0.15) 0%, transparent 60%)",
+        tightest: "-0.02em",
+        craft: "0.08em",
+        widest: "0.2em",
       },
     },
   },
